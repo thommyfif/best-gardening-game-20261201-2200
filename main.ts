@@ -27,8 +27,8 @@ function copyTree(src, dest) {
 }
 
 function main() {
-  if (existsSync(outDir)) rmSync(outDir, { recursive: true, force: true });
   mkdirSync(outDir, { recursive: true });
+  for (const entry of readdirSync(outDir)) rmSync(join(outDir, entry), { recursive: true, force: true });
 
   const gameDir = join(repoRoot, 'game');
   const shotsDir = join(repoRoot, 'screenshots');
